@@ -1,0 +1,1160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default font — used by Tailwind's font-sans class via tailwind.config.js */
+:root {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 92.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45.1%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 92.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+        --sidebar-background: 0 0% 98%;
+        --sidebar-foreground: 240 5.3% 26.1%;
+        --sidebar-primary: 0 0% 10%;
+        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-accent: 0 0% 94%;
+        --sidebar-accent-foreground: 0 0% 30%;
+        --sidebar-border: 0 0% 91%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+
+    .dark {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 6.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+        --sidebar-background: 0 0% 7%;
+        --sidebar-foreground: 0 0% 95.9%;
+        --sidebar-primary: 360, 100%, 100%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 0 0% 15.9%;
+        --sidebar-accent-foreground: 240 4.8% 95.9%;
+        --sidebar-border: 0 0% 15.9%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+        display: none;
+        width: 0px;
+        height: 0px;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    body::-webkit-scrollbar {
+        display: none;
+        width: 0px;
+        height: 0px;
+    }
+}
+
+/* ─── Color Accent Themes (tweakcn-style: full palette per theme) ───────── */
+@layer base {
+    /* ╔══════════════════════════════════════════════════════════════════════╗
+       ║  ROSE PINK THEME                                                     ║
+       ╚══════════════════════════════════════════════════════════════════════╝ */
+    [data-theme='pink'] {
+        --background: 0 0% 100%;
+        --foreground: 343 81% 12%;
+        --card: 0 0% 100%;
+        --card-foreground: 343 81% 12%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 343 81% 12%;
+        --primary: 346 77% 49%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 340 33% 95%;
+        --secondary-foreground: 343 65% 25%;
+        --muted: 340 33% 95%;
+        --muted-foreground: 343 20% 45%;
+        --accent: 340 33% 92%;
+        --accent-foreground: 343 65% 25%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 340 25% 88%;
+        --input: 340 25% 88%;
+        --ring: 346 77% 49%;
+        --chart-1: 346 77% 49%;
+        --chart-2: 330 65% 55%;
+        --chart-3: 350 80% 65%;
+        --chart-4: 310 50% 60%;
+        --chart-5: 20 80% 60%;
+        --sidebar-background: 340 40% 98%;
+        --sidebar-foreground: 343 81% 12%;
+        --sidebar-primary: 346 77% 49%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 340 33% 92%;
+        --sidebar-accent-foreground: 343 65% 25%;
+        --sidebar-border: 340 25% 88%;
+        --sidebar-ring: 346 77% 49%;
+    }
+
+    .dark[data-theme='pink'] {
+        --background: 343 50% 6%;
+        --foreground: 340 20% 95%;
+        --card: 343 45% 8%;
+        --card-foreground: 340 20% 95%;
+        --popover: 343 45% 8%;
+        --popover-foreground: 340 20% 95%;
+        --primary: 346 80% 60%;
+        --primary-foreground: 343 50% 6%;
+        --secondary: 343 30% 15%;
+        --secondary-foreground: 340 20% 95%;
+        --muted: 343 30% 15%;
+        --muted-foreground: 340 15% 65%;
+        --accent: 343 30% 18%;
+        --accent-foreground: 340 20% 95%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 343 25% 20%;
+        --input: 343 25% 20%;
+        --ring: 346 80% 60%;
+        --chart-1: 346 80% 60%;
+        --chart-2: 330 70% 65%;
+        --chart-3: 350 75% 55%;
+        --chart-4: 310 60% 65%;
+        --chart-5: 20 75% 60%;
+        --sidebar-background: 343 50% 5%;
+        --sidebar-foreground: 340 20% 95%;
+        --sidebar-primary: 346 80% 60%;
+        --sidebar-primary-foreground: 343 50% 6%;
+        --sidebar-accent: 343 30% 18%;
+        --sidebar-accent-foreground: 340 20% 95%;
+        --sidebar-border: 343 25% 20%;
+        --sidebar-ring: 346 80% 60%;
+    }
+
+    /* ╔══════════════════════════════════════════════════════════════════════╗
+       ║  EMERALD GREEN THEME                                                 ║
+       ╚══════════════════════════════════════════════════════════════════════╝ */
+    [data-theme='green'] {
+        --background: 0 0% 100%;
+        --foreground: 144 50% 8%;
+        --card: 0 0% 100%;
+        --card-foreground: 144 50% 8%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 144 50% 8%;
+        --primary: 142 76% 36%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 141 35% 94%;
+        --secondary-foreground: 144 50% 18%;
+        --muted: 141 35% 94%;
+        --muted-foreground: 144 18% 42%;
+        --accent: 141 35% 91%;
+        --accent-foreground: 144 50% 18%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 141 28% 86%;
+        --input: 141 28% 86%;
+        --ring: 142 76% 36%;
+        --chart-1: 142 76% 36%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 120 55% 50%;
+        --chart-4: 175 55% 45%;
+        --chart-5: 60 70% 50%;
+        --sidebar-background: 141 35% 97%;
+        --sidebar-foreground: 144 50% 8%;
+        --sidebar-primary: 142 76% 36%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 141 35% 91%;
+        --sidebar-accent-foreground: 144 50% 18%;
+        --sidebar-border: 141 28% 86%;
+        --sidebar-ring: 142 76% 36%;
+    }
+
+    .dark[data-theme='green'] {
+        --background: 144 45% 5%;
+        --foreground: 141 20% 93%;
+        --card: 144 40% 7%;
+        --card-foreground: 141 20% 93%;
+        --popover: 144 40% 7%;
+        --popover-foreground: 141 20% 93%;
+        --primary: 142 70% 48%;
+        --primary-foreground: 144 45% 5%;
+        --secondary: 144 28% 14%;
+        --secondary-foreground: 141 20% 93%;
+        --muted: 144 28% 14%;
+        --muted-foreground: 141 15% 63%;
+        --accent: 144 28% 17%;
+        --accent-foreground: 141 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 144 24% 18%;
+        --input: 144 24% 18%;
+        --ring: 142 70% 48%;
+        --chart-1: 142 70% 48%;
+        --chart-2: 160 65% 52%;
+        --chart-3: 120 60% 55%;
+        --chart-4: 175 60% 50%;
+        --chart-5: 60 65% 55%;
+        --sidebar-background: 144 45% 4%;
+        --sidebar-foreground: 141 20% 93%;
+        --sidebar-primary: 142 70% 48%;
+        --sidebar-primary-foreground: 144 45% 5%;
+        --sidebar-accent: 144 28% 17%;
+        --sidebar-accent-foreground: 141 20% 93%;
+        --sidebar-border: 144 24% 18%;
+        --sidebar-ring: 142 70% 48%;
+    }
+
+    /* ╔══════════════════════════════════════════════════════════════════════╗
+       ║  OCEAN BLUE THEME                                                    ║
+       ╚══════════════════════════════════════════════════════════════════════╝ */
+    [data-theme='blue'] {
+        --background: 0 0% 100%;
+        --foreground: 222 47% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 10%;
+        --primary: 221 83% 53%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 214 35% 94%;
+        --secondary-foreground: 222 47% 20%;
+        --muted: 214 35% 94%;
+        --muted-foreground: 215 20% 45%;
+        --accent: 214 35% 91%;
+        --accent-foreground: 222 47% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 28% 87%;
+        --input: 214 28% 87%;
+        --ring: 221 83% 53%;
+        --chart-1: 221 83% 53%;
+        --chart-2: 200 75% 48%;
+        --chart-3: 240 65% 58%;
+        --chart-4: 180 60% 45%;
+        --chart-5: 260 55% 55%;
+        --sidebar-background: 214 40% 97%;
+        --sidebar-foreground: 222 47% 10%;
+        --sidebar-primary: 221 83% 53%;
+        --sidebar-primary-foreground: 210 40% 98%;
+        --sidebar-accent: 214 35% 91%;
+        --sidebar-accent-foreground: 222 47% 20%;
+        --sidebar-border: 214 28% 87%;
+        --sidebar-ring: 221 83% 53%;
+    }
+
+    .dark[data-theme='blue'] {
+        --background: 222 47% 5%;
+        --foreground: 214 20% 93%;
+        --card: 222 42% 7%;
+        --card-foreground: 214 20% 93%;
+        --popover: 222 42% 7%;
+        --popover-foreground: 214 20% 93%;
+        --primary: 217 91% 62%;
+        --primary-foreground: 222 47% 5%;
+        --secondary: 222 30% 14%;
+        --secondary-foreground: 214 20% 93%;
+        --muted: 222 30% 14%;
+        --muted-foreground: 215 15% 63%;
+        --accent: 222 30% 17%;
+        --accent-foreground: 214 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 222 26% 18%;
+        --input: 222 26% 18%;
+        --ring: 217 91% 62%;
+        --chart-1: 217 91% 62%;
+        --chart-2: 200 80% 55%;
+        --chart-3: 240 70% 65%;
+        --chart-4: 180 65% 52%;
+        --chart-5: 260 60% 62%;
+        --sidebar-background: 222 47% 4%;
+        --sidebar-foreground: 214 20% 93%;
+        --sidebar-primary: 217 91% 62%;
+        --sidebar-primary-foreground: 222 47% 5%;
+        --sidebar-accent: 222 30% 17%;
+        --sidebar-accent-foreground: 214 20% 93%;
+        --sidebar-border: 222 26% 18%;
+        --sidebar-ring: 217 91% 62%;
+    }
+
+    /* ╔══════════════════════════════════════════════════════════════════════╗
+       ║  VIOLET / INDIGO GRADIENT THEME                                      ║
+       ╚══════════════════════════════════════════════════════════════════════╝ */
+    [data-theme='violet'] {
+        --background: 0 0% 100%;
+        --foreground: 270 50% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 270 50% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 270 50% 10%;
+        --primary: 263 70% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 265 30% 94%;
+        --secondary-foreground: 270 50% 20%;
+        --muted: 265 30% 94%;
+        --muted-foreground: 268 18% 44%;
+        --accent: 265 30% 91%;
+        --accent-foreground: 270 50% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 265 22% 87%;
+        --input: 265 22% 87%;
+        --ring: 263 70% 50%;
+        --chart-1: 263 70% 50%;
+        --chart-2: 291 64% 52%;
+        --chart-3: 240 60% 56%;
+        --chart-4: 310 55% 54%;
+        --chart-5: 220 65% 55%;
+        --sidebar-background: 265 35% 97%;
+        --sidebar-foreground: 270 50% 10%;
+        --sidebar-primary: 263 70% 50%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 265 30% 91%;
+        --sidebar-accent-foreground: 270 50% 20%;
+        --sidebar-border: 265 22% 87%;
+        --sidebar-ring: 263 70% 50%;
+    }
+
+    .dark[data-theme='violet'] {
+        --background: 270 50% 5%;
+        --foreground: 265 20% 93%;
+        --card: 270 45% 7%;
+        --card-foreground: 265 20% 93%;
+        --popover: 270 45% 7%;
+        --popover-foreground: 265 20% 93%;
+        --primary: 263 70% 62%;
+        --primary-foreground: 270 50% 5%;
+        --secondary: 270 28% 14%;
+        --secondary-foreground: 265 20% 93%;
+        --muted: 270 28% 14%;
+        --muted-foreground: 265 15% 63%;
+        --accent: 270 28% 17%;
+        --accent-foreground: 265 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 270 24% 18%;
+        --input: 270 24% 18%;
+        --ring: 263 70% 62%;
+        --chart-1: 263 70% 62%;
+        --chart-2: 291 64% 63%;
+        --chart-3: 240 60% 66%;
+        --chart-4: 310 55% 64%;
+        --chart-5: 220 65% 65%;
+        --sidebar-background: 270 50% 4%;
+        --sidebar-foreground: 265 20% 93%;
+        --sidebar-primary: 263 70% 62%;
+        --sidebar-primary-foreground: 270 50% 5%;
+        --sidebar-accent: 270 28% 17%;
+        --sidebar-accent-foreground: 265 20% 93%;
+        --sidebar-border: 270 24% 18%;
+        --sidebar-ring: 263 70% 62%;
+    }
+
+    /* ╔══════════════════════════════════════════════════════════════════════╗
+       ║  SUNSET / AMBER-ROSE GRADIENT THEME                                  ║
+       ╚══════════════════════════════════════════════════════════════════════╝ */
+    [data-theme='sunset'] {
+        --background: 0 0% 100%;
+        --foreground: 24 60% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 24 60% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 24 60% 10%;
+        --primary: 25 95% 53%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 28 40% 94%;
+        --secondary-foreground: 24 60% 20%;
+        --muted: 28 40% 94%;
+        --muted-foreground: 26 22% 44%;
+        --accent: 28 40% 91%;
+        --accent-foreground: 24 60% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 28 30% 87%;
+        --input: 28 30% 87%;
+        --ring: 25 95% 53%;
+        --chart-1: 25 95% 53%;
+        --chart-2: 355 78% 56%;
+        --chart-3: 38 92% 50%;
+        --chart-4: 345 70% 52%;
+        --chart-5: 15 85% 55%;
+        --sidebar-background: 28 38% 97%;
+        --sidebar-foreground: 24 60% 10%;
+        --sidebar-primary: 25 95% 53%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 28 40% 91%;
+        --sidebar-accent-foreground: 24 60% 20%;
+        --sidebar-border: 28 30% 87%;
+        --sidebar-ring: 25 95% 53%;
+    }
+
+    .dark[data-theme='sunset'] {
+        --background: 24 50% 5%;
+        --foreground: 28 20% 93%;
+        --card: 24 45% 7%;
+        --card-foreground: 28 20% 93%;
+        --popover: 24 45% 7%;
+        --popover-foreground: 28 20% 93%;
+        --primary: 25 95% 60%;
+        --primary-foreground: 24 50% 5%;
+        --secondary: 24 28% 14%;
+        --secondary-foreground: 28 20% 93%;
+        --muted: 24 28% 14%;
+        --muted-foreground: 28 15% 63%;
+        --accent: 24 28% 17%;
+        --accent-foreground: 28 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 24 24% 18%;
+        --input: 24 24% 18%;
+        --ring: 25 95% 60%;
+        --chart-1: 25 95% 60%;
+        --chart-2: 355 78% 63%;
+        --chart-3: 38 92% 57%;
+        --chart-4: 345 70% 60%;
+        --chart-5: 15 85% 62%;
+        --sidebar-background: 24 50% 4%;
+        --sidebar-foreground: 28 20% 93%;
+        --sidebar-primary: 25 95% 60%;
+        --sidebar-primary-foreground: 24 50% 5%;
+        --sidebar-accent: 24 28% 17%;
+        --sidebar-accent-foreground: 28 20% 93%;
+        --sidebar-border: 24 24% 18%;
+        --sidebar-ring: 25 95% 60%;
+    }
+}
+
+/* ─── Gradient Paint Layers ────────────────────────────────────────────────
+   Placed outside @layer so they beat Tailwind utility-layer specificity.
+   Targets: primary buttons, sidebar active items, primary badges.
+   Uses compound selectors (html + attr + class) = specificity (0,2,1).
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Violet — indigo → purple */
+html[data-theme='violet'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(263 70% 50%) 0%, hsl(291 64% 52%) 100%);
+}
+html[data-theme='violet'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(263 70% 50% / 0.92) 0%, hsl(291 64% 52% / 0.92) 100%);
+}
+html.dark[data-theme='violet'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(263 70% 62%) 0%, hsl(291 64% 63%) 100%);
+}
+html.dark[data-theme='violet'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(263 70% 62% / 0.92) 0%, hsl(291 64% 63% / 0.92) 100%);
+}
+
+/* Sunset — amber → rose */
+html[data-theme='sunset'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(355 78% 56%) 100%);
+}
+html[data-theme='sunset'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(38 92% 50% / 0.92) 0%, hsl(355 78% 56% / 0.92) 100%);
+}
+html.dark[data-theme='sunset'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(38 92% 57%) 0%, hsl(355 78% 63%) 100%);
+}
+html.dark[data-theme='sunset'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(38 92% 57% / 0.92) 0%, hsl(355 78% 63% / 0.92) 100%);
+}
+
+/* --- Four Additional Gradient Theme Palettes ---------------------------- */
+@layer base {
+    /* -- Aurora: teal -> blue -> purple -- */
+    [data-theme='aurora'] {
+        --background: 0 0% 100%;
+        --foreground: 200 55% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 200 55% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 200 55% 10%;
+        --primary: 185 70% 42%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 195 30% 94%;
+        --secondary-foreground: 200 55% 20%;
+        --muted: 195 30% 94%;
+        --muted-foreground: 198 18% 44%;
+        --accent: 195 30% 91%;
+        --accent-foreground: 200 55% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 195 22% 87%;
+        --input: 195 22% 87%;
+        --ring: 185 70% 42%;
+        --chart-1: 185 70% 42%;
+        --chart-2: 215 75% 52%;
+        --chart-3: 263 65% 52%;
+        --chart-4: 170 60% 40%;
+        --chart-5: 240 65% 56%;
+        --sidebar-background: 195 35% 97%;
+        --sidebar-foreground: 200 55% 10%;
+        --sidebar-primary: 185 70% 42%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 195 30% 91%;
+        --sidebar-accent-foreground: 200 55% 20%;
+        --sidebar-border: 195 22% 87%;
+        --sidebar-ring: 185 70% 42%;
+    }
+    .dark[data-theme='aurora'] {
+        --background: 200 55% 5%;
+        --foreground: 195 20% 93%;
+        --card: 200 50% 7%;
+        --card-foreground: 195 20% 93%;
+        --popover: 200 50% 7%;
+        --popover-foreground: 195 20% 93%;
+        --primary: 185 70% 55%;
+        --primary-foreground: 200 55% 5%;
+        --secondary: 200 28% 14%;
+        --secondary-foreground: 195 20% 93%;
+        --muted: 200 28% 14%;
+        --muted-foreground: 195 15% 63%;
+        --accent: 200 28% 17%;
+        --accent-foreground: 195 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 200 24% 18%;
+        --input: 200 24% 18%;
+        --ring: 185 70% 55%;
+        --chart-1: 185 70% 55%;
+        --chart-2: 215 75% 62%;
+        --chart-3: 263 65% 63%;
+        --chart-4: 170 60% 52%;
+        --chart-5: 240 65% 66%;
+        --sidebar-background: 200 55% 4%;
+        --sidebar-foreground: 195 20% 93%;
+        --sidebar-primary: 185 70% 55%;
+        --sidebar-primary-foreground: 200 55% 5%;
+        --sidebar-accent: 200 28% 17%;
+        --sidebar-accent-foreground: 195 20% 93%;
+        --sidebar-border: 200 24% 18%;
+        --sidebar-ring: 185 70% 55%;
+    }
+
+    /* -- Galaxy: deep navy -> violet -> fuchsia -- */
+    [data-theme='galaxy'] {
+        --background: 0 0% 100%;
+        --foreground: 250 55% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 250 55% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 250 55% 10%;
+        --primary: 245 80% 52%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 250 30% 94%;
+        --secondary-foreground: 250 55% 20%;
+        --muted: 250 30% 94%;
+        --muted-foreground: 252 18% 44%;
+        --accent: 250 30% 91%;
+        --accent-foreground: 250 55% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 250 22% 87%;
+        --input: 250 22% 87%;
+        --ring: 245 80% 52%;
+        --chart-1: 245 80% 52%;
+        --chart-2: 270 70% 52%;
+        --chart-3: 300 70% 52%;
+        --chart-4: 220 75% 52%;
+        --chart-5: 315 65% 55%;
+        --sidebar-background: 250 35% 97%;
+        --sidebar-foreground: 250 55% 10%;
+        --sidebar-primary: 245 80% 52%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 250 30% 91%;
+        --sidebar-accent-foreground: 250 55% 20%;
+        --sidebar-border: 250 22% 87%;
+        --sidebar-ring: 245 80% 52%;
+    }
+    .dark[data-theme='galaxy'] {
+        --background: 250 55% 5%;
+        --foreground: 248 20% 93%;
+        --card: 250 50% 7%;
+        --card-foreground: 248 20% 93%;
+        --popover: 250 50% 7%;
+        --popover-foreground: 248 20% 93%;
+        --primary: 245 80% 65%;
+        --primary-foreground: 250 55% 5%;
+        --secondary: 250 28% 14%;
+        --secondary-foreground: 248 20% 93%;
+        --muted: 250 28% 14%;
+        --muted-foreground: 248 15% 63%;
+        --accent: 250 28% 17%;
+        --accent-foreground: 248 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 250 24% 18%;
+        --input: 250 24% 18%;
+        --ring: 245 80% 65%;
+        --chart-1: 245 80% 65%;
+        --chart-2: 270 70% 65%;
+        --chart-3: 300 70% 65%;
+        --chart-4: 220 75% 65%;
+        --chart-5: 315 65% 65%;
+        --sidebar-background: 250 55% 4%;
+        --sidebar-foreground: 248 20% 93%;
+        --sidebar-primary: 245 80% 65%;
+        --sidebar-primary-foreground: 250 55% 5%;
+        --sidebar-accent: 250 28% 17%;
+        --sidebar-accent-foreground: 248 20% 93%;
+        --sidebar-border: 250 24% 18%;
+        --sidebar-ring: 245 80% 65%;
+    }
+
+    /* -- Forest: moss -> emerald -> teal -- */
+    [data-theme='forest'] {
+        --background: 0 0% 100%;
+        --foreground: 150 55% 8%;
+        --card: 0 0% 100%;
+        --card-foreground: 150 55% 8%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 150 55% 8%;
+        --primary: 135 60% 32%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 148 30% 94%;
+        --secondary-foreground: 150 55% 18%;
+        --muted: 148 30% 94%;
+        --muted-foreground: 150 18% 42%;
+        --accent: 148 30% 91%;
+        --accent-foreground: 150 55% 18%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 148 22% 86%;
+        --input: 148 22% 86%;
+        --ring: 135 60% 32%;
+        --chart-1: 135 60% 32%;
+        --chart-2: 155 70% 38%;
+        --chart-3: 175 65% 40%;
+        --chart-4: 120 55% 34%;
+        --chart-5: 165 60% 38%;
+        --sidebar-background: 148 35% 97%;
+        --sidebar-foreground: 150 55% 8%;
+        --sidebar-primary: 135 60% 32%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 148 30% 91%;
+        --sidebar-accent-foreground: 150 55% 18%;
+        --sidebar-border: 148 22% 86%;
+        --sidebar-ring: 135 60% 32%;
+    }
+    .dark[data-theme='forest'] {
+        --background: 150 50% 5%;
+        --foreground: 148 20% 93%;
+        --card: 150 45% 7%;
+        --card-foreground: 148 20% 93%;
+        --popover: 150 45% 7%;
+        --popover-foreground: 148 20% 93%;
+        --primary: 135 60% 46%;
+        --primary-foreground: 150 50% 5%;
+        --secondary: 150 28% 14%;
+        --secondary-foreground: 148 20% 93%;
+        --muted: 150 28% 14%;
+        --muted-foreground: 148 15% 63%;
+        --accent: 150 28% 17%;
+        --accent-foreground: 148 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 150 24% 18%;
+        --input: 150 24% 18%;
+        --ring: 135 60% 46%;
+        --chart-1: 135 60% 46%;
+        --chart-2: 155 70% 52%;
+        --chart-3: 175 65% 54%;
+        --chart-4: 120 55% 48%;
+        --chart-5: 165 60% 52%;
+        --sidebar-background: 150 50% 4%;
+        --sidebar-foreground: 148 20% 93%;
+        --sidebar-primary: 135 60% 46%;
+        --sidebar-primary-foreground: 150 50% 5%;
+        --sidebar-accent: 150 28% 17%;
+        --sidebar-accent-foreground: 148 20% 93%;
+        --sidebar-border: 150 24% 18%;
+        --sidebar-ring: 135 60% 46%;
+    }
+
+    /* -- Fire: crimson -> orange -> amber -- */
+    [data-theme='fire'] {
+        --background: 0 0% 100%;
+        --foreground: 15 65% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 15 65% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 15 65% 10%;
+        --primary: 15 90% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 18 38% 94%;
+        --secondary-foreground: 15 65% 20%;
+        --muted: 18 38% 94%;
+        --muted-foreground: 16 20% 44%;
+        --accent: 18 38% 91%;
+        --accent-foreground: 15 65% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 18 28% 87%;
+        --input: 18 28% 87%;
+        --ring: 15 90% 50%;
+        --chart-1: 0 85% 50%;
+        --chart-2: 15 90% 50%;
+        --chart-3: 30 95% 52%;
+        --chart-4: 45 95% 52%;
+        --chart-5: 355 80% 55%;
+        --sidebar-background: 18 36% 97%;
+        --sidebar-foreground: 15 65% 10%;
+        --sidebar-primary: 15 90% 50%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 18 38% 91%;
+        --sidebar-accent-foreground: 15 65% 20%;
+        --sidebar-border: 18 28% 87%;
+        --sidebar-ring: 15 90% 50%;
+    }
+    .dark[data-theme='fire'] {
+        --background: 15 55% 5%;
+        --foreground: 18 20% 93%;
+        --card: 15 50% 7%;
+        --card-foreground: 18 20% 93%;
+        --popover: 15 50% 7%;
+        --popover-foreground: 18 20% 93%;
+        --primary: 15 90% 58%;
+        --primary-foreground: 15 55% 5%;
+        --secondary: 15 28% 14%;
+        --secondary-foreground: 18 20% 93%;
+        --muted: 15 28% 14%;
+        --muted-foreground: 18 15% 63%;
+        --accent: 15 28% 17%;
+        --accent-foreground: 18 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 15 24% 18%;
+        --input: 15 24% 18%;
+        --ring: 15 90% 58%;
+        --chart-1: 0 85% 58%;
+        --chart-2: 15 90% 58%;
+        --chart-3: 30 95% 60%;
+        --chart-4: 45 95% 60%;
+        --chart-5: 355 80% 62%;
+        --sidebar-background: 15 55% 4%;
+        --sidebar-foreground: 18 20% 93%;
+        --sidebar-primary: 15 90% 58%;
+        --sidebar-primary-foreground: 15 55% 5%;
+        --sidebar-accent: 15 28% 17%;
+        --sidebar-accent-foreground: 18 20% 93%;
+        --sidebar-border: 15 24% 18%;
+        --sidebar-ring: 15 90% 58%;
+    }
+
+    /* ── Custom Theme Baseline Fallback ── */
+    [data-theme='custom'] {
+        --background: 0 0% 100%;
+        --foreground: 260 50% 10%;
+        --card: 0 0% 100%;
+        --card-foreground: 260 50% 10%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 260 50% 10%;
+        --primary: var(--custom-primary, 263 70% 50%);
+        --primary-foreground: 0 0% 100%;
+        --secondary: 265 30% 94%;
+        --secondary-foreground: 260 50% 20%;
+        --muted: 265 30% 94%;
+        --muted-foreground: 265 18% 44%;
+        --accent: 265 30% 91%;
+        --accent-foreground: 260 50% 20%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 265 22% 87%;
+        --input: 265 22% 87%;
+        --ring: var(--custom-primary, 263 70% 50%);
+        --chart-1: 263 70% 50%;
+        --chart-2: 215 75% 52%;
+        --chart-3: 330 65% 55%;
+        --chart-4: 280 60% 50%;
+        --chart-5: 200 65% 50%;
+        --sidebar-background: 265 35% 97%;
+        --sidebar-foreground: 260 50% 10%;
+        --sidebar-primary: var(--custom-primary, 263 70% 50%);
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 265 30% 91%;
+        --sidebar-accent-foreground: 260 50% 20%;
+        --sidebar-border: 265 22% 87%;
+        --sidebar-ring: var(--custom-primary, 263 70% 50%);
+    }
+    .dark[data-theme='custom'] {
+        --background: 260 45% 5%;
+        --foreground: 265 20% 93%;
+        --card: 260 40% 7%;
+        --card-foreground: 265 20% 93%;
+        --popover: 260 40% 7%;
+        --popover-foreground: 265 20% 93%;
+        --primary: var(--custom-primary, 263 70% 62%);
+        --primary-foreground: 260 50% 5%;
+        --secondary: 260 28% 14%;
+        --secondary-foreground: 265 20% 93%;
+        --muted: 260 28% 14%;
+        --muted-foreground: 265 15% 63%;
+        --accent: 260 28% 17%;
+        --accent-foreground: 265 20% 93%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 260 24% 18%;
+        --input: 260 24% 18%;
+        --ring: var(--custom-primary, 263 70% 62%);
+        --chart-1: 263 70% 62%;
+        --chart-2: 215 75% 62%;
+        --chart-3: 330 65% 62%;
+        --chart-4: 280 60% 60%;
+        --chart-5: 200 65% 60%;
+        --sidebar-background: 260 45% 4%;
+        --sidebar-foreground: 265 20% 93%;
+        --sidebar-primary: var(--custom-primary, 263 70% 62%);
+        --sidebar-primary-foreground: 260 50% 5%;
+        --sidebar-accent: 260 28% 17%;
+        --sidebar-accent-foreground: 265 20% 93%;
+        --sidebar-border: 260 24% 18%;
+        --sidebar-ring: var(--custom-primary, 263 70% 62%);
+    }
+}
+
+/* -- Aurora gradient paint -- */
+html[data-theme='aurora'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(173 80% 40%) 0%, hsl(210 80% 52%) 50%, hsl(263 65% 52%) 100%);
+}
+html[data-theme='aurora'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(173 80% 40% / 0.92) 0%, hsl(210 80% 52% / 0.92) 50%, hsl(263 65% 52% / 0.92) 100%);
+}
+html.dark[data-theme='aurora'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(173 80% 52%) 0%, hsl(210 80% 62%) 50%, hsl(263 65% 63%) 100%);
+}
+html.dark[data-theme='aurora'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(173 80% 52% / 0.92) 0%, hsl(210 80% 62% / 0.92) 50%, hsl(263 65% 63% / 0.92) 100%);
+}
+
+/* -- Galaxy gradient paint -- */
+html[data-theme='galaxy'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(240 80% 48%) 0%, hsl(270 70% 50%) 50%, hsl(300 70% 50%) 100%);
+}
+html[data-theme='galaxy'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(240 80% 48% / 0.92) 0%, hsl(270 70% 50% / 0.92) 50%, hsl(300 70% 50% / 0.92) 100%);
+}
+html.dark[data-theme='galaxy'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(240 80% 60%) 0%, hsl(270 70% 62%) 50%, hsl(300 70% 62%) 100%);
+}
+html.dark[data-theme='galaxy'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(240 80% 60% / 0.92) 0%, hsl(270 70% 62% / 0.92) 50%, hsl(300 70% 62% / 0.92) 100%);
+}
+
+/* -- Forest gradient paint -- */
+html[data-theme='forest'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(130 55% 35%) 0%, hsl(155 70% 38%) 50%, hsl(175 65% 40%) 100%);
+}
+html[data-theme='forest'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(130 55% 35% / 0.92) 0%, hsl(155 70% 38% / 0.92) 50%, hsl(175 65% 40% / 0.92) 100%);
+}
+html.dark[data-theme='forest'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(130 55% 46%) 0%, hsl(155 70% 50%) 50%, hsl(175 65% 52%) 100%);
+}
+html.dark[data-theme='forest'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(130 55% 46% / 0.92) 0%, hsl(155 70% 50% / 0.92) 50%, hsl(175 65% 52% / 0.92) 100%);
+}
+
+/* -- Fire gradient paint -- */
+html[data-theme='fire'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(0 85% 50%) 0%, hsl(25 95% 53%) 50%, hsl(45 95% 52%) 100%);
+}
+html[data-theme='fire'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(0 85% 50% / 0.92) 0%, hsl(25 95% 53% / 0.92) 50%, hsl(45 95% 52% / 0.92) 100%);
+}
+html.dark[data-theme='fire'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(0 85% 58%) 0%, hsl(25 95% 60%) 50%, hsl(45 95% 60%) 100%);
+}
+html.dark[data-theme='fire'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(135deg, hsl(0 85% 58% / 0.92) 0%, hsl(25 95% 60% / 0.92) 50%, hsl(45 95% 60% / 0.92) 100%);
+}
+
+/* -- Custom 3-stop gradient (stops + direction set via JS inline CSS vars) -- */
+html[data-theme='custom'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(
+        var(--custom-direction, 135deg),
+        var(--custom-color-1, #7c3aed) 0%,
+        var(--custom-color-2, #3b82f6) 50%,
+        var(--custom-color-3, #ec4899) 100%
+    );
+}
+html[data-theme='custom'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(
+        var(--custom-direction, 135deg),
+        var(--custom-color-1, #7c3aed) 0%,
+        var(--custom-color-2, #3b82f6) 50%,
+        var(--custom-color-3, #ec4899) 100%
+    );
+    opacity: 0.92;
+}
+html.dark[data-theme='custom'] .bg-primary {
+    background-color: transparent;
+    background-image: linear-gradient(
+        var(--custom-direction, 135deg),
+        var(--custom-color-1, #7c3aed) 0%,
+        var(--custom-color-2, #3b82f6) 50%,
+        var(--custom-color-3, #ec4899) 100%
+    );
+}
+html.dark[data-theme='custom'] .hover\:bg-primary\/90:hover {
+    background-color: transparent;
+    background-image: linear-gradient(
+        var(--custom-direction, 135deg),
+        var(--custom-color-1, #7c3aed) 0%,
+        var(--custom-color-2, #3b82f6) 50%,
+        var(--custom-color-3, #ec4899) 100%
+    );
+    opacity: 0.92;
+}
+
+/* ─── 5 Official Shadcn Visual Styles (ui.shadcn.com/create) ─────────────── */
+
+/* 1. Lyra (preset buFywKm) — Boxy, sharp flat corners (radius: 0px) */
+[data-style='lyra'] {
+    --radius: 0rem;
+}
+[data-style='lyra'] .rounded-2xl,
+[data-style='lyra'] .rounded-xl,
+[data-style='lyra'] .rounded-lg,
+[data-style='lyra'] .rounded-md,
+[data-style='lyra'] .rounded-sm,
+[data-style='lyra'] button:not(.rounded-full),
+[data-style='lyra'] input:not(.rounded-full),
+[data-style='lyra'] select,
+[data-style='lyra'] textarea,
+[data-style='lyra'] [role='dialog'],
+[data-style='lyra'] [role='menu'] {
+    border-radius: 0rem !important;
+}
+
+/* 2. Mira — Micro-radius, high-density dashboard aesthetic (4px) */
+[data-style='mira'] {
+    --radius: 0.25rem;
+}
+[data-style='mira'] .rounded-2xl,
+[data-style='mira'] .rounded-xl {
+    border-radius: 0.375rem !important;
+}
+[data-style='mira'] .rounded-lg {
+    border-radius: 0.25rem !important;
+}
+
+/* 3. Nova — Sleek, modern compact radius (6px) */
+[data-style='nova'] {
+    --radius: 0.375rem;
+}
+[data-style='nova'] .rounded-2xl {
+    border-radius: 0.5rem !important;
+}
+[data-style='nova'] .rounded-xl {
+    border-radius: 0.375rem !important;
+}
+
+/* 4. Vega — The classic, balanced shadcn/ui look (8px) */
+[data-style='vega'] {
+    --radius: 0.5rem;
+}
+
+/* 5. Maia — Soft, friendly, generously rounded curves (12px - 16px) */
+[data-style='maia'] {
+    --radius: 0.75rem;
+}
+[data-style='maia'] .rounded-2xl {
+    border-radius: 1.25rem !important;
+}
+[data-style='maia'] .rounded-xl {
+    border-radius: 1rem !important;
+}
+[data-style='maia'] .rounded-lg {
+    border-radius: 0.75rem !important;
+}
+
+/* ─── 10 Creative & Stylistic Fonts (per-user, scoped to html[data-font]) ── */
+/* Works identically to data-theme: only applies for the user who chose it.   */
+/* The data-font attribute is set/removed by updateFontFamily() per user.     */
+
+html[data-font='instrument-sans'],
+html[data-font='instrument-sans'] body,
+html[data-font='instrument-sans'] * {
+    --font-sans: 'Instrument Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif !important;
+}
+html[data-font='space-grotesk'],
+html[data-font='space-grotesk'] body,
+html[data-font='space-grotesk'] * {
+    --font-sans: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', sans-serif !important;
+}
+html[data-font='syne'],
+html[data-font='syne'] body,
+html[data-font='syne'] * {
+    --font-sans: 'Syne', sans-serif;
+    font-family: 'Syne', sans-serif !important;
+}
+html[data-font='plus-jakarta-sans'],
+html[data-font='plus-jakarta-sans'] body,
+html[data-font='plus-jakarta-sans'] * {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+html[data-font='urbanist'],
+html[data-font='urbanist'] body,
+html[data-font='urbanist'] * {
+    --font-sans: 'Urbanist', sans-serif;
+    font-family: 'Urbanist', sans-serif !important;
+}
+html[data-font='outfit'],
+html[data-font='outfit'] body,
+html[data-font='outfit'] * {
+    --font-sans: 'Outfit', sans-serif;
+    font-family: 'Outfit', sans-serif !important;
+}
+html[data-font='sora'],
+html[data-font='sora'] body,
+html[data-font='sora'] * {
+    --font-sans: 'Sora', sans-serif;
+    font-family: 'Sora', sans-serif !important;
+}
+html[data-font='manrope'],
+html[data-font='manrope'] body,
+html[data-font='manrope'] * {
+    --font-sans: 'Manrope', sans-serif;
+    font-family: 'Manrope', sans-serif !important;
+}
+html[data-font='dm-sans'],
+html[data-font='dm-sans'] body,
+html[data-font='dm-sans'] * {
+    --font-sans: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif !important;
+}
+html[data-font='inter'],
+html[data-font='inter'] body,
+html[data-font='inter'] * {
+    --font-sans: 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Always restore monospace for code/barcodes regardless of font choice */
+html[data-font] code,
+html[data-font] kbd,
+html[data-font] pre,
+html[data-font] .font-mono,
+html[data-font] .font-mono * {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Keep monospace always, even without data-font */
+code,
+kbd,
+pre,
+.font-mono,
+.font-mono * {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* ─── Sidebar Styling & Active Theme Integration ─────────────────────────── */
+[data-sidebar='menu-button'][data-active='true'],
+[data-sidebar='menu-sub-button'][data-active='true'] {
+    background-color: hsl(var(--primary) / 0.12) !important;
+    color: hsl(var(--primary)) !important;
+    font-weight: 600 !important;
+    border-left: 3px solid hsl(var(--primary)) !important;
+}
+[data-sidebar='menu-button'][data-active='true'] svg,
+[data-sidebar='menu-sub-button'][data-active='true'] svg {
+    color: hsl(var(--primary)) !important;
+}
+
+/* Style presets on sidebar menu buttons */
+[data-style='lyra'] [data-sidebar='menu-button'],
+[data-style='lyra'] [data-sidebar='menu-sub-button'],
+[data-style='lyra'] [data-sidebar='menu-badge'] {
+    border-radius: 0px !important;
+}
+[data-style='mira'] [data-sidebar='menu-button'],
+[data-style='mira'] [data-sidebar='menu-sub-button'] {
+    border-radius: 3px !important;
+}
+[data-style='nova'] [data-sidebar='menu-button'],
+[data-style='nova'] [data-sidebar='menu-sub-button'] {
+    border-radius: 5px !important;
+}
+[data-style='maia'] [data-sidebar='menu-button'],
+[data-style='maia'] [data-sidebar='menu-sub-button'] {
+    border-radius: 12px !important;
+}

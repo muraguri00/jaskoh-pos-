@@ -1,0 +1,648 @@
+<script setup lang="ts">
+import ReceiptModal from '@/components/pos/ReceiptModal.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import DataTable from '@/components/ui/DataTable.vue';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import type { CompletedSale } from '@/composables/useCart';
+import { formatCurrency, formatDateTime } from '@/composables/useCurrency';
+import { useFeatures } from '@/composables/useFeatures';
+import { usePermissions } from '@/composables/usePermissions';
+import { useTenant } from '@/composables/useTenant';
+import { useToast } from '@/composables/useToast';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { BreadcrumbItem } from '@/types';
+import { Head, Link, usePage } from '@inertiajs/vue3';
+import { Building2, Check, Copy, Eye, Lock, RotateCcw, ShoppingCart, Smartphone, UserCheck } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
+
+const props = defineProps<{
+    sales?: any[];
+    /** True when the backend already scoped the sales list to this cashier only. */
+    isCashier?: boolean;
+}>();
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Dashboard', href: '/dashboard' },
+    { title: 'Sales Management', href: '/sales' },
+];
+
+const page = usePage();
+const { currentTenant } = useTenant();
+const { isMultiBranch } = useFeatures();
+const { currentRole, can } = usePermissions();
+const { success, info, warning } = useToast();
+
+const authUser = computed(() => page?.props?.auth?.user as any);
+// Use the backend-supplied flag if available, fall back to role check
+const isCashier = computed(() => props.isCashier ?? (currentRole.value === 'Cashier' || authUser.value?.role === 'Cashier'));
+
+const salesList = computed<CompletedSale[]>(() => {
+    if (props.sales && props.sales.length > 0) {
+        return props.sales.map((s) => ({
+            receiptNumber: s.receipt_number,
+            date: s.created_at,
+            tenantName: currentTenant.value?.name || 'My Store',
+            branchName: s.branch,
+            cashierName: s.cashier,
+            cashierAvatar: s.cashier_avatar || null,
+            customer: {
+                id: '1',
+                name: s.customer_name || 'Walk-in Customer',
+                phone: s.customer_phone || '',
+                email: '',
+                group: 'Retail',
+                creditLimit: 0,
+                currentBalance: 0,
+                status: 'Active',
+            },
+            items: (s.items || []).map((item: any) => ({
+                product: {
+                    id: item.id?.toString() || '1',
+                    sku: 'SKU',
+                    barcode: '',
+                    name: item.product_name,
+                    category: 'General',
+                    brand: '',
+                    unit: 'Piece',
+                    costPrice: 0,
+                    retailPrice: item.unit_price,
+                    wholesalePrice: item.unit_price,
+                    stock: 10,
+                    taxRate: 16,
+                },
+                quantity: item.quantity,
+                priceType: 'retail',
+                unitPrice: item.unit_price,
+                discountPercent: 0,
+            })),
+            subtotal: s.subtotal,
+            discountAmount: s.discount_amount,
+            taxAmount: s.tax_amount,
+            total: s.total,
+            payments: [{ method: s.payment_method, amount: s.total }],
+            changeGiven: 0,
+            status: s.payment_status,
+            mpesaCode: s.mpesa_code,
+            mpesaPayerName: s.mpesa_payer_name,
+        }));
+    }
+    return [];
+});
+
+// Cashiers are locked to 'mine' — 'all' tab is hidden for them
+const salesScope = ref<'mine' | 'all' | 'mpesa'>(isCashier.value ? 'mine' : 'all');
+const selectedBranch = ref<string>('all');
+
+const branchOptions = computed(() => {
+    const branches = new Set<string>();
+    salesList.value.forEach((s) => {
+        if (s.branchName) branches.add(s.branchName);
+    });
+    return Array.from(branches);
+});
+
+const isMySale = (sale: CompletedSale) => {
+    // When the backend is cashier-scoped every row belongs to the logged-in user
+    if (props.isCashier) return true;
+    if (!authUser.value?.name) return true;
+    const authName = authUser.value.name.toLowerCase();
+    const cashierName = (sale.cashierName || '').toLowerCase();
+    return (
+        cashierName.includes('cashier') || authName.includes(cashierName) || cashierName.includes(authName) || cashierName.includes('lead cashier')
+    );
+};
+
+const displayedSales = computed(() => {
+    let list = salesList.value;
+    // Cashier data is already scoped server-side; skip client-side 'mine' filter to avoid
+    // false negatives from name-matching.
+    if (!isCashier.value && salesScope.value === 'mine') {
+        list = list.filter((s) => isMySale(s));
+    }
+    if (selectedBranch.value !== 'all') {
+        list = list.filter((s) => s.branchName === selectedBranch.value);
+    }
+    return list;
+});
+
+const columns = computed(() => [
+    { key: 'receiptNumber', label: 'Receipt #' },
+    { key: 'date', label: 'Date & Time' },
+    ...(isMultiBranch.value ? [{ key: 'branchName', label: 'Branch' }] : []),
+    { key: 'customer', label: 'Customer' },
+    { key: 'cashierName', label: 'Cashier / Register' },
+    { key: 'subtotal', label: 'Subtotal', align: 'right' as const },
+    { key: 'taxAmount', label: 'VAT 16%', align: 'right' as const },
+    { key: 'total', label: 'Total (KES)', align: 'right' as const },
+    { key: 'payments', label: 'Payment Method', align: 'center' as const },
+    { key: 'status', label: 'Status', align: 'center' as const },
+    { key: 'actions', label: 'Actions', align: 'right' as const },
+]);
+
+const mpesaColumns = [
+    { key: 'customerName', label: 'Customer / Payer' },
+    { key: 'code', label: 'M-Pesa Code' },
+    { key: 'branchName', label: 'Branch / Store' },
+    { key: 'date', label: 'Date & Time' },
+    { key: 'amount', label: 'Amount (KES)', align: 'right' as const },
+    { key: 'initiatedBy', label: 'Initiated By (Cashier)' },
+    { key: 'actions', label: 'M-Pesa Message', align: 'center' as const },
+];
+
+const selectedSale = ref<CompletedSale | null>(null);
+const receiptOpen = ref(false);
+
+const viewReceipt = (sale: CompletedSale) => {
+    selectedSale.value = sale;
+    receiptOpen.value = true;
+};
+
+const handleRefundClick = () => {
+    if (!can('sales', 'edit')) {
+        warning('Supervisor Authorization Required', 'Cashiers cannot initiate refunds directly. Please call a Supervisor or Manager to authorize.');
+        return;
+    }
+};
+
+const allMpesaCount = computed(() => {
+    return salesList.value.filter((s) => {
+        const raw = s as any;
+        const hasMpesaMethod = s.payments?.some(
+            (p: any) => p.method && (p.method.toLowerCase().includes('mpesa') || p.method.toLowerCase().includes('m-pesa')),
+        );
+        return hasMpesaMethod || !!raw.mpesaCode || !!raw.mpesaPayerName;
+    }).length;
+});
+
+const mpesaSales = computed(() => {
+    let list = salesList.value;
+    if (selectedBranch.value !== 'all') {
+        list = list.filter((s) => s.branchName === selectedBranch.value);
+    }
+    return list
+        .filter((s) => {
+            const raw = s as any;
+            const hasMpesaMethod = s.payments?.some(
+                (p: any) => p.method && (p.method.toLowerCase().includes('mpesa') || p.method.toLowerCase().includes('m-pesa')),
+            );
+            return hasMpesaMethod || !!raw.mpesaCode || !!raw.mpesaPayerName;
+        })
+        .map((s) => {
+            const raw = s as any;
+            const mpesaPayment = s.payments?.find(
+                (p: any) => p.method && (p.method.toLowerCase().includes('mpesa') || p.method.toLowerCase().includes('m-pesa')),
+            );
+            const customerName =
+                raw.mpesaPayerName && raw.mpesaPayerName !== '—'
+                    ? raw.mpesaPayerName
+                    : s.customer?.name && s.customer.name !== 'Walk-in Customer'
+                      ? s.customer.name
+                      : raw.mpesaPayerName || 'Walk-in Customer';
+            const code = raw.mpesaCode || mpesaPayment?.reference || '—';
+            const amount = mpesaPayment?.amount ?? s.total;
+            const phone = s.customer?.phone || '';
+
+            return {
+                receiptNumber: s.receiptNumber,
+                customerName,
+                customerPhone: phone,
+                code,
+                date: s.date,
+                amount,
+                branchName: s.branchName || 'Main Store',
+                initiatedBy: s.cashierName || 'Staff Cashier',
+                rawSale: s,
+            };
+        });
+});
+
+const selectedMpesaMessage = ref<{
+    code: string;
+    customerName: string;
+    phone: string;
+    amount: number;
+    date: string;
+    branchName: string;
+    initiatedBy: string;
+    receiptNumber: string;
+    exactMessage: string;
+} | null>(null);
+
+const mpesaMessageModalOpen = ref(false);
+const messageCopied = ref(false);
+
+const viewMpesaMessage = (row: any) => {
+    const formattedAmount = Number(row.amount).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const phone = row.customerPhone && row.customerPhone !== '' ? row.customerPhone : '2547XXXXXXXX';
+
+    // Official Safaricom M-Pesa SMS confirmation message
+    const exactMessage = `${row.code} Confirmed. Ksh${formattedAmount} received from ${row.customerName} ${phone} on ${row.date}. Account: ${row.branchName}. Transaction cost, Ksh0.00.`;
+
+    selectedMpesaMessage.value = {
+        code: row.code,
+        customerName: row.customerName,
+        phone,
+        amount: row.amount,
+        date: row.date,
+        branchName: row.branchName,
+        initiatedBy: row.initiatedBy,
+        receiptNumber: row.receiptNumber,
+        exactMessage,
+    };
+    mpesaMessageModalOpen.value = true;
+};
+
+const copyMpesaMessage = async () => {
+    if (!selectedMpesaMessage.value?.exactMessage) return;
+    try {
+        await navigator.clipboard.writeText(selectedMpesaMessage.value.exactMessage);
+        messageCopied.value = true;
+        success('Copied!', 'Exact M-Pesa SMS notification copied to clipboard.');
+        setTimeout(() => (messageCopied.value = false), 2500);
+    } catch {
+        // fallback
+    }
+};
+</script>
+
+<template>
+    <Head title="Sales Management" />
+
+    <AppLayout :breadcrumbs="breadcrumbs">
+        <div class="w-full space-y-6 px-4 py-4 sm:px-6 sm:py-6 lg:py-8">
+            <!-- Header -->
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-2xl font-bold text-foreground">Sales Transaction History</h2>
+                        <Badge v-if="isCashier" variant="outline" class="border-primary/20 bg-primary/10 text-xs text-primary"> Cashier Mode </Badge>
+                    </div>
+                    <p class="mt-0.5 text-xs text-muted-foreground">
+                        Audit receipts, payment channels, cashier performance, and reprint thermal invoices.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <Button
+                        v-if="!can('sales', 'edit')"
+                        variant="outline"
+                        size="sm"
+                        class="h-9 gap-1.5 border-border/80 text-xs text-muted-foreground hover:bg-muted/50"
+                        @click="handleRefundClick"
+                    >
+                        <Lock class="size-3.5 text-amber-500" />
+                        Refunds (Supervisor Required)
+                    </Button>
+                    <Link v-else href="/sales/returns">
+                        <Button variant="outline" size="sm" class="h-9 gap-1.5 border-amber-600/30 text-xs text-amber-600 hover:bg-amber-500/10">
+                            <RotateCcw class="size-3.5" />
+                            Process Return / Refund
+                        </Button>
+                    </Link>
+
+                    <Link href="/pos">
+                        <Button size="sm" class="h-9 gap-1.5 bg-primary text-xs font-bold text-primary-foreground hover:bg-primary/90">
+                            <ShoppingCart class="size-3.5" />
+                            Open POS Register
+                        </Button>
+                    </Link>
+                </div>
+            </div>
+
+            <!-- Register Scope Filter Bar (Unified Switcher with Branch Differentiation) -->
+            <div
+                class="flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-3 text-xs shadow-sm sm:flex-row sm:items-center sm:justify-between"
+            >
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-muted-foreground">Displaying Transactions:</span>
+                    <div class="flex flex-wrap items-center gap-1 rounded-lg border border-border/60 bg-background p-1">
+                        <button
+                            type="button"
+                            :class="[
+                                'flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition-all',
+                                salesScope === 'mine'
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                    : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground',
+                            ]"
+                            @click="salesScope = 'mine'"
+                        >
+                            <UserCheck class="size-3.5" />
+                            <span>{{ isCashier ? 'My Sales' : 'My Register Sales (Active Shift)' }}</span>
+                        </button>
+                        <!-- All Branch Registers: hidden for Cashiers — they only see their own data -->
+                        <button
+                            v-if="!isCashier"
+                            type="button"
+                            :class="[
+                                'flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition-all',
+                                salesScope === 'all'
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                    : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground',
+                            ]"
+                            @click="salesScope = 'all'"
+                        >
+                            <span>All Branch Registers</span>
+                        </button>
+                        <button
+                            type="button"
+                            :class="[
+                                'flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition-all',
+                                salesScope === 'mpesa'
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                    : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground',
+                            ]"
+                            @click="salesScope = 'mpesa'"
+                        >
+                            <Smartphone class="size-3.5" />
+                            <span>M-Pesa Messages</span>
+                            <span
+                                v-if="allMpesaCount > 0"
+                                class="ml-1 rounded-full bg-emerald-100 px-1.5 py-0 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200"
+                            >
+                                {{ allMpesaCount }}
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Branch filter: hidden for Cashiers since data is already scoped -->
+                <div class="flex items-center gap-2">
+                    <div
+                        v-if="!isCashier && isMultiBranch && branchOptions.length > 1"
+                        class="flex items-center gap-1.5 rounded-lg border border-border/70 bg-muted/40 px-2.5 py-1"
+                    >
+                        <Building2 class="size-3.5 text-muted-foreground" />
+                        <span class="font-medium text-muted-foreground">Branch:</span>
+                        <select
+                            v-model="selectedBranch"
+                            class="cursor-pointer bg-transparent text-xs font-semibold text-foreground focus:outline-none"
+                        >
+                            <option value="all">All Branches</option>
+                            <option v-for="branch in branchOptions" :key="branch" :value="branch">
+                                {{ branch }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Sales DataTable (when not on M-Pesa view) -->
+            <DataTable
+                v-if="salesScope !== 'mpesa'"
+                :columns="columns"
+                :data="displayedSales"
+                search-placeholder="Search receipt #, branch, customer, cashier, payment ref..."
+                :search-keys="['receiptNumber', 'branchName', 'cashierName', 'mpesaCode']"
+            >
+                <template #cell-receiptNumber="{ row }">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-mono font-bold text-primary">{{ row.receiptNumber }}</span>
+                    </div>
+                    <div v-if="row.mpesaCode" class="font-mono text-[10px] text-emerald-600">Ref: {{ row.mpesaCode }}</div>
+                </template>
+
+                <template #cell-date="{ row }">
+                    <span class="text-xs">{{ formatDateTime(row.date) }}</span>
+                </template>
+
+                <template #cell-branchName="{ row }">
+                    <Badge
+                        variant="outline"
+                        class="flex w-fit items-center gap-1 border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300"
+                    >
+                        <Building2 class="size-3" />
+                        {{ row.branchName }}
+                    </Badge>
+                </template>
+
+                <template #cell-customer="{ row }">
+                    <span class="font-medium">{{ row.customer?.name || 'Walk-in Customer' }}</span>
+                </template>
+
+                <template #cell-cashierName="{ row }">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="shadow-2xs relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border/70 bg-muted"
+                        >
+                            <img v-if="row.cashierAvatar" :src="row.cashierAvatar" :alt="row.cashierName" class="size-full object-cover" />
+                            <span v-else class="text-[9px] font-bold text-primary">{{ (row.cashierName || 'S').charAt(0).toUpperCase() }}</span>
+                        </div>
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-xs font-medium">{{ row.cashierName }}</span>
+                            <div>
+                                <Badge
+                                    v-if="isMySale(row)"
+                                    variant="outline"
+                                    class="border-emerald-500/30 bg-emerald-500/10 px-1 py-0 text-[9px] font-semibold text-emerald-700 dark:text-emerald-300"
+                                >
+                                    My Register
+                                </Badge>
+                                <Badge
+                                    v-else
+                                    variant="outline"
+                                    class="flex w-fit items-center gap-0.5 border-border/80 bg-muted px-1 py-0 text-[9px] font-normal text-muted-foreground"
+                                >
+                                    <Lock class="size-2.5 text-amber-500" />
+                                    Read-Only
+                                </Badge>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template #cell-subtotal="{ row }">
+                    <span class="font-mono text-muted-foreground">{{ formatCurrency(row.subtotal) }}</span>
+                </template>
+
+                <template #cell-taxAmount="{ row }">
+                    <span class="font-mono text-[11px] text-muted-foreground">{{ formatCurrency(row.taxAmount) }}</span>
+                </template>
+
+                <template #cell-total="{ row }">
+                    <span class="font-mono font-bold text-foreground">{{ formatCurrency(row.total) }}</span>
+                </template>
+
+                <template #cell-payments="{ row }">
+                    <Badge variant="outline" class="text-[11px] font-semibold">
+                        {{ row.payments.map((p: any) => p.method).join(', ') }}
+                    </Badge>
+                </template>
+
+                <template #cell-status="{ row }">
+                    <Badge :variant="row.status === 'Completed' ? 'success' : 'destructive'">
+                        {{ row.status }}
+                    </Badge>
+                </template>
+
+                <template #cell-actions="{ row }">
+                    <div class="flex items-center justify-end gap-1">
+                        <Button variant="ghost" size="sm" class="h-7 gap-1 text-xs" @click="viewReceipt(row)">
+                            <Eye class="size-3.5" />
+                            <span>{{ isMySale(row) ? 'Receipt' : 'Inspect' }}</span>
+                        </Button>
+                    </div>
+                </template>
+            </DataTable>
+
+            <!-- M-Pesa Messages DataTable (Differentiating Branches) -->
+            <DataTable
+                v-else
+                :columns="mpesaColumns"
+                :data="mpesaSales"
+                search-placeholder="Search customer, M-Pesa code, branch, cashier..."
+                :search-keys="['customerName', 'code', 'branchName', 'initiatedBy']"
+            >
+                <template #cell-customerName="{ row }">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="flex size-7 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                        >
+                            {{ (row.customerName || 'C').charAt(0).toUpperCase() }}
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-foreground">{{ row.customerName }}</span>
+                            <span v-if="row.customerPhone" class="font-mono text-[11px] text-muted-foreground">
+                                {{ row.customerPhone }}
+                            </span>
+                        </div>
+                    </div>
+                </template>
+
+                <template #cell-code="{ row }">
+                    <span
+                        class="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                    >
+                        {{ row.code }}
+                    </span>
+                </template>
+
+                <template #cell-branchName="{ row }">
+                    <Badge
+                        variant="outline"
+                        class="flex w-fit items-center gap-1 border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300"
+                    >
+                        <Building2 class="size-3" />
+                        {{ row.branchName }}
+                    </Badge>
+                </template>
+
+                <template #cell-date="{ row }">
+                    <span class="text-xs text-muted-foreground">{{ formatDateTime(row.date) }}</span>
+                </template>
+
+                <template #cell-amount="{ row }">
+                    <span class="font-mono text-sm font-bold text-foreground">{{ formatCurrency(row.amount) }}</span>
+                </template>
+
+                <template #cell-initiatedBy="{ row }">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-medium">{{ row.initiatedBy }}</span>
+                    </div>
+                </template>
+
+                <template #cell-actions="{ row }">
+                    <div class="flex items-center justify-center">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            class="h-7 gap-1.5 border-primary/30 bg-primary/10 text-xs font-semibold text-primary hover:bg-primary/20"
+                            @click="viewMpesaMessage(row)"
+                        >
+                            <Smartphone class="size-3.5" />
+                            <span>View Message</span>
+                        </Button>
+                    </div>
+                </template>
+            </DataTable>
+        </div>
+
+        <!-- Exact M-Pesa SMS Message Notification Dialog (NOT thermal receipt) -->
+        <Dialog :open="mpesaMessageModalOpen" @update:open="(v) => (mpesaMessageModalOpen = v)">
+            <DialogContent class="sm:max-w-lg">
+                <DialogHeader>
+                    <DialogTitle class="flex items-center gap-2 text-base font-bold">
+                        <Smartphone class="size-4 text-emerald-600" />
+                        <span>M-Pesa Payment Notification</span>
+                        <Badge variant="outline" class="ml-auto mr-6 font-mono text-[10px]">SMS</Badge>
+                    </DialogTitle>
+                    <DialogDescription>
+                        Branch: <strong>{{ selectedMpesaMessage?.branchName }}</strong> • Ref:
+                        <span class="font-mono">{{ selectedMpesaMessage?.receiptNumber }}</span>
+                    </DialogDescription>
+                </DialogHeader>
+
+                <div class="space-y-4 py-1 text-xs">
+                    <!-- Exact SMS Message Box -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-muted-foreground">Exact Safaricom SMS Message</span>
+                            <Button variant="outline" size="sm" class="h-7 gap-1.5 text-xs" @click="copyMpesaMessage">
+                                <Check v-if="messageCopied" class="size-3.5 text-emerald-600" />
+                                <Copy v-else class="size-3.5" />
+                                <span>{{ messageCopied ? 'Copied' : 'Copy Message' }}</span>
+                            </Button>
+                        </div>
+                        <div
+                            class="select-all rounded-lg border border-border/80 bg-muted/40 p-3.5 font-mono text-xs leading-relaxed text-foreground"
+                        >
+                            {{ selectedMpesaMessage?.exactMessage }}
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Cards Grid -->
+                    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                        <div class="space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5">
+                            <span class="text-[11px] text-muted-foreground">M-Pesa Code</span>
+                            <p class="font-mono text-sm font-bold text-foreground">
+                                {{ selectedMpesaMessage?.code }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5">
+                            <span class="text-[11px] text-muted-foreground">Amount</span>
+                            <p class="font-mono text-sm font-bold text-foreground">
+                                KES {{ Number(selectedMpesaMessage?.amount).toLocaleString('en-KE', { minimumFractionDigits: 2 }) }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5">
+                            <span class="text-[11px] text-muted-foreground">Branch Account</span>
+                            <p class="truncate font-semibold text-foreground">
+                                {{ selectedMpesaMessage?.branchName }}
+                            </p>
+                        </div>
+
+                        <div class="col-span-2 space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5 sm:col-span-1">
+                            <span class="text-[11px] text-muted-foreground">Payer Name</span>
+                            <p class="truncate font-semibold text-foreground">
+                                {{ selectedMpesaMessage?.customerName }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5">
+                            <span class="text-[11px] text-muted-foreground">Initiated By</span>
+                            <p class="truncate font-medium text-foreground">
+                                {{ selectedMpesaMessage?.initiatedBy }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1 rounded-lg border border-border/70 bg-muted/20 p-2.5">
+                            <span class="text-[11px] text-muted-foreground">Date & Time</span>
+                            <p class="font-medium text-foreground">
+                                {{ selectedMpesaMessage?.date }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <DialogFooter class="gap-2">
+                    <Button variant="secondary" size="sm" @click="mpesaMessageModalOpen = false"> Close </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+
+        <!-- Thermal Receipt Modal -->
+        <ReceiptModal :open="receiptOpen" :sale="selectedSale" :kra-pin="currentTenant.kraPin" @update:open="(v) => (receiptOpen = v)" />
+    </AppLayout>
+</template>
